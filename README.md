@@ -1,38 +1,38 @@
 # bash-cloud-react-native-ide
 
-A small cloud IDE for React Native in one Bash script. It starts a Linux sandbox with your checkout and Metro, an iOS simulator and an Android emulator on [run.cloud](https://run.cloud), and optionally code-server with both device screens in a tab.
+A cloud IDE for React Native in about 120 lines of Bash: one Linux sandbox with your checkout and Metro, an iOS simulator, an Android emulator, and code-server with both devices in a tab.
 
 Works from macOS, Linux and WSL.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/v4dkou/bash-cloud-react-native-ide/main/install.sh | bash
-cloud-ide up both --editor
+curl -fsSL https://raw.githubusercontent.com/v4dkou/bash-cloud-react-native-ide/main/cloud-ide.sh | bash
 ```
 
-Stop it with Ctrl-C, or from a second terminal:
+That installs `cloud-ide` into `~/.local/bin`, adds the run.cloud CLI and jq if they are missing, signs you in and offers to start the workspace. After that:
 
 ```bash
-cloud-ide down
+cloud-ide up      # sandbox, Metro, both devices, editor on http://127.0.0.1:8082
+cloud-ide down    # from a second terminal: save your edits and delete everything (Ctrl-C does the same)
 ```
 
-Other ways to start it:
+In the editor, run **run.cloud: Show Simulators** from the Command Palette. On first load, tap Open when iOS asks and close the Expo Go menu.
+
+Your own app, if it is a public GitHub repo with a `package-lock.json` and runs in Expo Go:
 
 ```bash
-cloud-ide up ios            # one device, edit cloud-counter/App.js locally
-cloud-ide up android --editor
-PROJECT_REPO=https://github.com/OWNER/REPO.git PROJECT_REF=your-commit-sha cloud-ide up both --editor
+PROJECT_REPO=https://github.com/OWNER/REPO PROJECT_REF=your-commit-sha cloud-ide up
 ```
 
-The installer puts `cloud-ide` in `~/.local/bin`, adds the run.cloud CLI and jq if they are missing, asks you to sign in, and then offers to start the workspace right away. Answer `n` to start it later with the command above. Add `~/.local/bin` to your `PATH` if it is not there.
+Add `PROJECT_DIR=apps/mobile` if the app is not at the repo root.
+
+How it works, line by line: [A cloud IDE for React Native](https://run.cloud/react-native-cloud-dev-environment/).
 
 ## Disclaimer
 
 I work on run.cloud, and this script uses run.cloud for the sandbox, the iOS simulator and the Android emulator. Nothing else in it depends on us. You are welcome to swap the sandbox or the simulator stack for one of our competitors: the calls to change are the `runcloud sandbox`, `runcloud ios` and `runcloud android` commands in `cloud-ide.sh`.
 
-How it works: [A cloud IDE for React Native](https://run.cloud/react-native-cloud-dev-environment/).
-
 ## Files
 
-- `install.sh`: downloads `cloud-ide.sh` and runs its `install` step.
-- `cloud-ide.sh`: the whole launcher.
-- `react-native-cloud-project.tgz`: the sample Expo app and the simulator preview extension, checked against a SHA-256 pinned in the launcher.
+- `cloud-ide.sh`: the whole thing, installer included.
+- `cloud-counter/`: the sample Expo app the workspace opens by default.
+- `extension/` and `runcloud.simulator-previews-0.1.0.vsix`: the small code-server extension that shows the two device streams in a tab.
