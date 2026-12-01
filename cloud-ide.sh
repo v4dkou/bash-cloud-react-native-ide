@@ -450,15 +450,32 @@ install_launcher() {
   install -m 755 -- "$install_tmp/cloud-ide" "$install_target"
   mv -f -- "$install_target" "$bin_dir/cloud-ide"
   install_target=
+  local interactive=false signed_in=true answer
+  if ( : </dev/tty ) 2>/dev/null; then interactive=true; fi
   if ! runcloud account --json >/dev/null 2>&1; then
-    if ( : </dev/tty ) 2>/dev/null; then
+    signed_in=false
+    if $interactive; then
       runcloud login </dev/tty >/dev/tty 2>/dev/tty
       runcloud account --json >/dev/null
+      signed_in=true
     else
       printf 'Run runcloud login from an interactive terminal before starting the workspace.\n'
     fi
   fi
-  printf 'Installed cloud-ide. Run these commands in your terminal:\n'
+  printf 'Installed cloud-ide in %s.\n' "$bin_dir"
+  if $interactive && $signed_in; then
+    # The installer usually arrives on a pipe, so the answer is read from the terminal.
+    printf 'Start the workspace now with iOS, Android and the editor? [Y/n] ' >/dev/tty
+    read -r answer </dev/tty || answer=n
+    case $answer in
+      ''|[Yy]*)
+        rm -rf -- "$install_tmp"
+        trap - EXIT
+        exec "$bin_dir/cloud-ide" up both --editor </dev/tty
+        ;;
+    esac
+  fi
+  printf 'Run these commands in your terminal:\n'
   printf "  export PATH=%q:\"\$PATH\"\n" "$bin_dir"
   printf '%s\n' '  cloud-ide up both --editor' '  cloud-ide down  # in a second terminal'
 }

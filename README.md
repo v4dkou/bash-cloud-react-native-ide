@@ -23,7 +23,7 @@ cloud-ide up android --editor
 PROJECT_REPO=https://github.com/OWNER/REPO.git PROJECT_REF=your-commit-sha cloud-ide up both --editor
 ```
 
-The installer puts `cloud-ide` in `~/.local/bin`, adds the run.cloud CLI and jq if they are missing, and asks you to sign in. Add `~/.local/bin` to your `PATH` if it is not there.
+The installer puts `cloud-ide` in `~/.local/bin`, adds the run.cloud CLI and jq if they are missing, asks you to sign in, and then offers to start the workspace right away. Answer `n` to start it later with the command above. Add `~/.local/bin` to your `PATH` if it is not there.
 
 ## Disclaimer
 
