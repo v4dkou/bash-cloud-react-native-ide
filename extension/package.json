@@ -1,0 +1,25 @@
+{
+  "name": "simulator-previews",
+  "displayName": "run.cloud Simulator Previews",
+  "publisher": "runcloud",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "main": "./extension.js",
+  "extensionKind": ["workspace"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "runcloud.showSimulators",
+        "title": "Show Simulators",
+        "category": "run.cloud"
+      }
+    ]
+  }
+}
