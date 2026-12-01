@@ -27,7 +27,7 @@ target=both
 editor=false
 action=up
 production_base=https://run.cloud/examples
-github_base=https://raw.githubusercontent.com/v4dkou/cloud-ide/main
+github_base=https://raw.githubusercontent.com/v4dkou/bash-cloud-react-native-ide/main
 artifact_base=$production_base
 case ${1:-} in
   install|up|down) action=$1; shift ;;

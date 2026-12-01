@@ -1,11 +1,11 @@
-# cloud-ide
+# bash-cloud-react-native-ide
 
 A small cloud IDE for React Native in one Bash script. It starts a Linux sandbox with your checkout and Metro, an iOS simulator and an Android emulator on [run.cloud](https://run.cloud), and optionally code-server with both device screens in a tab.
 
 Works from macOS, Linux and WSL.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/v4dkou/cloud-ide/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/v4dkou/bash-cloud-react-native-ide/main/install.sh | bash
 cloud-ide up both --editor
 ```
 
@@ -24,6 +24,10 @@ PROJECT_REPO=https://github.com/OWNER/REPO.git PROJECT_REF=your-commit-sha cloud
 ```
 
 The installer puts `cloud-ide` in `~/.local/bin`, adds the run.cloud CLI and jq if they are missing, and asks you to sign in. Add `~/.local/bin` to your `PATH` if it is not there.
+
+## Disclaimer
+
+I work on run.cloud, and this script uses run.cloud for the sandbox, the iOS simulator and the Android emulator. Nothing else in it depends on us. You are welcome to swap the sandbox or the simulator stack for one of our competitors: the calls to change are the `runcloud sandbox`, `runcloud ios` and `runcloud android` commands in `cloud-ide.sh`.
 
 How it works: [A cloud IDE for React Native](https://run.cloud/react-native-cloud-dev-environment/).
 
