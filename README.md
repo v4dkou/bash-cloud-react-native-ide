@@ -2,6 +2,8 @@
 
 A cloud IDE for React Native in about 120 lines of Bash: one Linux sandbox with your checkout and Metro, an iOS simulator, an Android emulator, and code-server with both devices in a tab.
 
+![code-server with App.js open, Kilo Code in the sidebar, and the iOS simulator and Android emulator side by side in a tab](screenshot.png)
+
 Works from macOS, Linux and WSL.
 
 ```bash
